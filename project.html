@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case Study — Gabriel Lisboa</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2328334f'/%3E%3Cpath d='M24 20L12 32l12 12M40 20l12 12-12 12M35 17l-6 30' stroke='%2393b4ff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem("gl_portfolio_theme");
+        if (savedTheme === "dark" || savedTheme === "light") {
+          document.documentElement.setAttribute("data-theme", savedTheme);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Sticky Top Header -->
+  <header id="site-header" class="site-header is-scrolled">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo" aria-label="Back to Gabriel Lisboa Portfolio">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 36 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1.25" y="1.25" width="33.5" height="25.5" rx="5" stroke="currentColor" stroke-width="2.2" />
+            <path d="M13 9.5L8.5 14L13 18.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M23 9.5L27.5 14L23 18.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M19.5 8.5L16.5 19.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-text"><span class="brand-light">GABRIEL</span><strong class="brand-bold">LISBOA</strong></span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Case Study Navigation">
+        <ul class="nav-list">
+          <li><a href="index.html#home" class="nav-link" data-i18n="nav.home">Home</a></li>
+          <li><a href="index.html#about" class="nav-link" data-i18n="nav.about">About</a></li>
+          <li><a href="index.html#skills" class="nav-link" data-i18n="nav.skills">Skills</a></li>
+          <li><a href="index.html#experience" class="nav-link" data-i18n="nav.experience">Experience</a></li>
+          <li><a href="index.html#projects" class="nav-link active" data-i18n="nav.projects">Projects &amp; Research</a></li>
+          <li><a href="index.html#contact" class="nav-link" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-controls">
+        <button type="button" id="lang-switch" class="lang-switch" data-lang="en" aria-label="Switch language">
+          <span class="lang-thumb" aria-hidden="true"></span>
+          <span class="lang-option lang-en">EN</span>
+          <span class="lang-option lang-pt">PT</span>
+        </button>
+
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle dark or light theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+
+        <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="case-hero">
+      <div class="container">
+        <a href="index.html#projects" class="case-back-link">
+          <span>&larr;</span>
+          <span id="case-back-label">Back to Portfolio</span>
+        </a>
+
+        <div class="case-header-grid">
+          <div>
+            <div class="project-meta-row" id="case-tags"></div>
+            <p class="case-subtitle" id="case-subtitle"></p>
+            <h1 class="case-title" id="case-title"></h1>
+            <div id="case-external-wrap" hidden>
+              <a href="#" id="case-external-btn" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+                <span id="case-external-label">Visit External Link / Publication</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="case-cover-card" id="case-cover"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-content bg-soft">
+      <div class="container">
+        <div class="case-sections">
+          <article class="case-block">
+            <h2 id="heading-overview">Executive Summary</h2>
+            <p id="case-overview"></p>
+          </article>
+
+          <article class="case-block">
+            <h2 id="heading-challenge">Problem &amp; Scale Context</h2>
+            <p id="case-challenge"></p>
+          </article>
+
+          <article class="case-block">
+            <h2 id="heading-architecture">Methodology &amp; Architecture</h2>
+            <ul class="case-list" id="case-architecture"></ul>
+          </article>
+
+          <article class="case-block">
+            <h2 id="heading-impact">Measured Business &amp; Scientific Impact</h2>
+            <ul class="case-list" id="case-impact"></ul>
+          </article>
+
+          <article class="case-block">
+            <h2 id="heading-stack">Technologies &amp; Methods</h2>
+            <div class="case-stack-pills" id="case-stack"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="index.html" class="brand-logo footer-brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 36 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1.25" y="1.25" width="33.5" height="25.5" rx="5" stroke="currentColor" stroke-width="2.2" />
+            <path d="M13 9.5L8.5 14L13 18.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M23 9.5L27.5 14L23 18.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M19.5 8.5L16.5 19.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-text"><span class="brand-light">GABRIEL</span><strong class="brand-bold">LISBOA</strong></span>
+      </a>
+      <p class="footer-copy">
+        &copy; 2026 Gabriel Bonuccelli Heringer Lisboa &middot; <span id="footer-rights">All Rights Reserved.</span>
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    (function () {
+      var DATA = window.PORTFOLIO_DATA;
+      if (!DATA) return;
+
+      var params = new URLSearchParams(window.location.search);
+      var projId = params.get("id");
+      var project = null;
+      for (var i = 0; i < DATA.projects.length; i++) {
+        if (DATA.projects[i].id === projId) {
+          project = DATA.projects[i];
+          break;
+        }
+      }
+      if (!project) project = DATA.projects[0];
+
+      function escapeHtml(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      }
+
+      function renderCaseStudy(lang) {
+        var ui = DATA.ui[lang];
+        var copy = project[lang];
+        var labels = ui.caseStudyPage;
+
+        document.title = copy.title + " — Gabriel Lisboa";
+        document.getElementById("case-back-label").textContent = labels.backHome;
+        document.getElementById("case-subtitle").textContent = copy.subtitle;
+        document.getElementById("case-title").textContent = copy.title;
+
+        var isResearch = project.category === "research";
+        var tagClass = isResearch ? "tag-research" : "tag-project";
+        var tagText = isResearch ? ui.projectsSection.tagResearch : ui.projectsSection.tagProject;
+
+        document.getElementById("case-tags").innerHTML =
+          '<span class="project-date">' +
+          escapeHtml(project.date[lang]) +
+          "</span>" +
+          '<span class="tag-pill ' +
+          tagClass +
+          '">' +
+          escapeHtml(tagText) +
+          "</span>" +
+          '<span class="tag-pill tag-domain">' +
+          escapeHtml(project.domainTag) +
+          "</span>";
+
+        if (typeof window.getProjectArtwork === "function") {
+          document.getElementById("case-cover").innerHTML = window.getProjectArtwork(project.artworkTheme);
+        }
+
+        var extWrap = document.getElementById("case-external-wrap");
+        var extBtn = document.getElementById("case-external-btn");
+        if (project.externalUrl) {
+          extWrap.hidden = false;
+          extBtn.setAttribute("href", project.externalUrl);
+          document.getElementById("case-external-label").textContent = labels.externalBtn;
+        } else {
+          extWrap.hidden = true;
+        }
+
+        document.getElementById("heading-overview").textContent = labels.overview;
+        document.getElementById("case-overview").textContent = copy.overview;
+
+        document.getElementById("heading-challenge").textContent = labels.challenge;
+        document.getElementById("case-challenge").textContent = copy.challenge;
+
+        document.getElementById("heading-architecture").textContent = labels.architecture;
+        document.getElementById("case-architecture").innerHTML = copy.architecture
+          .map(function (line) {
+            return "<li>" + escapeHtml(line) + "</li>";
+          })
+          .join("");
+
+        document.getElementById("heading-impact").textContent = labels.impact;
+        document.getElementById("case-impact").innerHTML = copy.impact
+          .map(function (line) {
+            return "<li>" + escapeHtml(line) + "</li>";
+          })
+          .join("");
+
+        document.getElementById("heading-stack").textContent = labels.stack;
+        document.getElementById("case-stack").innerHTML = copy.stack
+          .map(function (tech) {
+            return '<span class="honor-pill">' + escapeHtml(tech) + "</span>";
+          })
+          .join("");
+      }
+
+      var initialLang = "en";
+      try {
+        var saved = localStorage.getItem("gl_portfolio_lang");
+        if (saved === "pt" || saved === "en") initialLang = saved;
+      } catch (e) {}
+
+      window.onPortfolioLanguageChange = renderCaseStudy;
+      renderCaseStudy(initialLang);
+    })();
+  </script>
+</body>
+</html>

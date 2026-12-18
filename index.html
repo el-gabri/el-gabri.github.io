@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gabriel Lisboa — Staff Data Scientist &amp; Machine Learning Engineer</title>
+  <meta
+    name="description"
+    content="Portfolio of Gabriel Bonuccelli Heringer Lisboa — Staff Data Scientist &amp; Machine Learning Engineer (iFood, Mercado Libre, IME-USP). Production ML, Ranking, Causal Inference, and Generative AI."
+  />
+  <meta property="og:title" content="Gabriel Lisboa — Staff Data Scientist &amp; ML Engineer" />
+  <meta
+    property="og:description"
+    content="8+ years building production Machine Learning, Causal Experimentation, Ranking, and Generative AI systems at scale."
+  />
+  <meta property="og:type" content="website" />
+
+  <!-- Inline SVG Code Emblem Favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2328334f'/%3E%3Cpath d='M24 20L12 32l12 12M40 20l12 12-12 12M35 17l-6 30' stroke='%2393b4ff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E"
+  />
+
+  <!-- Fonts: JetBrains Mono (signature technical monospace) + Plus Jakarta Sans (clean UI & prose) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Prevent theme flash on reload -->
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem("gl_portfolio_theme");
+        if (savedTheme === "dark" || savedTheme === "light") {
+          document.documentElement.setAttribute("data-theme", savedTheme);
+        }
+        var savedLang = localStorage.getItem("gl_portfolio_lang");
+        if (savedLang === "pt" || savedLang === "en") {
+          document.documentElement.setAttribute("lang", savedLang === "pt" ? "pt-BR" : "en");
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Fast Brand Preloader -->
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="brand-logo preloader-brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 36 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1.25" y="1.25" width="33.5" height="25.5" rx="5" stroke="currentColor" stroke-width="2.2" />
+            <path d="M13 9.5L8.5 14L13 18.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M23 9.5L27.5 14L23 18.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M19.5 8.5L16.5 19.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-text"><span class="brand-light">GABRIEL</span><strong class="brand-bold">LISBOA</strong></span>
+      </div>
+      <div class="preloader-bar"><span class="preloader-fill"></span></div>
+    </div>
+  </div>
+
+  <!-- Fixed / Sticky Top Navbar -->
+  <header id="site-header" class="site-header">
+    <div class="container nav-container">
+      <a href="#home" class="brand-logo" aria-label="Gabriel Lisboa Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 36 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1.25" y="1.25" width="33.5" height="25.5" rx="5" stroke="currentColor" stroke-width="2.2" />
+            <path d="M13 9.5L8.5 14L13 18.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M23 9.5L27.5 14L23 18.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M19.5 8.5L16.5 19.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-light" id="brand-first">GABRIEL</span><strong class="brand-bold" id="brand-last">LISBOA</strong>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link active" data-i18n="nav.home">Home</a></li>
+          <li><a href="#about" class="nav-link" data-i18n="nav.about">About</a></li>
+          <li><a href="#skills" class="nav-link" data-i18n="nav.skills">Skills</a></li>
+          <li><a href="#experience" class="nav-link" data-i18n="nav.experience">Experience</a></li>
+          <li><a href="#projects" class="nav-link" data-i18n="nav.projects">Projects &amp; Research</a></li>
+          <li><a href="#contact" class="nav-link" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-controls">
+        <!-- Bilingual EN / PT Sliding Pill Switch -->
+        <button
+          type="button"
+          id="lang-switch"
+          class="lang-switch"
+          data-lang="en"
+          aria-label="Switch language between English and Portuguese"
+          title="EN / PT"
+        >
+          <span class="lang-thumb" aria-hidden="true"></span>
+          <span class="lang-option lang-en">EN</span>
+          <span class="lang-option lang-pt">PT</span>
+        </button>
+
+        <!-- Dark / Light Mode Toggle -->
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle"
+          aria-label="Toggle dark or light theme"
+          title="Toggle Dark / Light Mode"
+        >
+          <!-- Moon icon (shown in light mode) -->
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <!-- Sun icon (shown in dark mode) -->
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          class="mobile-menu-btn"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="main-nav"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO SECTION WITH INTERACTIVE PARTICLE CANVAS -->
+    <section id="home" class="hero-section">
+      <canvas id="particles-canvas" class="particles-canvas" aria-hidden="true"></canvas>
+
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <p class="hero-greeting" id="hero-greeting">I am Gabriel</p>
+          <h1 class="hero-headline">
+            <span class="hero-role-bold" id="hero-role-primary">Staff Data Scientist</span>
+            <span class="hero-role-amp" id="hero-role-amp">&amp;</span>
+            <span class="hero-role-light" id="hero-role-secondary">ML Engineer</span>
+          </h1>
+          <p class="hero-summary" id="hero-summary">
+            8+ years building production Machine Learning, Causal Experimentation, and Generative AI systems across fintech, e-commerce, and marketplaces — delivering measurable commercial impact from millions of SKUs to billions of monthly transactions.
+          </p>
+
+          <div class="hero-actions">
+            <a href="cv.html" id="hero-cv-btn" class="btn btn-primary btn-cv" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span class="cv-label-full" id="hero-cv-full">DOWNLOAD CV</span>
+              <span class="cv-label-short" id="hero-cv-short">CV</span>
+            </a>
+
+            <div class="hero-socials" id="hero-socials" aria-label="Social and academic profiles">
+              <!-- Populated dynamically from PORTFOLIO_DATA.profile.socials -->
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal reveal-delay-1">
+          <div class="portrait-frame">
+            <img
+              id="hero-photo"
+              src="assets/images/profile-avatar.svg"
+              alt="Gabriel Bonuccelli Heringer Lisboa"
+              width="380"
+              height="380"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CORE PILLARS / SERVICES -->
+    <section class="section-band bg-soft" aria-label="Core Specialties">
+      <div class="container">
+        <div class="pillars-grid" id="pillars-grid">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ABOUT ME & ANIMATED COUNTERS -->
+    <section id="about" class="section-band bg-surface text-center">
+      <div class="container">
+        <h2 class="section-title reveal">
+          <span id="about-title-prefix">About</span>
+          <span class="gradient-accent" id="about-title-accent">Me</span>
+        </h2>
+
+        <div class="about-prose reveal" id="about-paragraphs">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="counters-grid" id="counters-grid">
+          <!-- Populated dynamically with IntersectionObserver count-up -->
+        </div>
+
+        <div class="honors-block reveal">
+          <p class="honors-heading" id="honors-label">International Honors &amp; Scientific Fellowships</p>
+          <div class="honors-pills" id="honors-pills">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. VALUE PROPOSITION CTA BANNER -->
+    <section class="cta-banner">
+      <div class="container cta-banner-inner">
+        <h3 class="cta-banner-text" id="cta-banner-text">
+          I connect mathematical rigor to production AI systems that drive measurable commercial impact.
+        </h3>
+        <div class="cta-banner-actions">
+          <a href="cv.html" id="cta-cv-link" class="cta-icon-btn" target="_blank" rel="noopener" aria-label="View CV" title="View / Download CV">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+          </a>
+          <a href="https://github.com/el-gabri" id="cta-github-link" class="cta-icon-btn" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+            </svg>
+          </a>
+          <a href="https://www.linkedin.com/in/gabrielbhl" id="cta-linkedin-link" class="cta-icon-btn" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8.5h4V23h-4V8.5zm7.5 0h3.83v1.98h.05c.53-1.01 1.84-2.08 3.79-2.08 4.05 0 4.8 2.67 4.8 6.13V23h-4v-7.5c0-1.79-.03-4.09-2.49-4.09-2.5 0-2.88 1.95-2.88 3.96V23H8V8.5z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. MY SKILLS (INTERACTIVE CARDS + CLICKABLE MODALS) -->
+    <section id="skills" class="section-band bg-soft text-center">
+      <div class="container">
+        <h2 class="section-title reveal">
+          <span id="skills-title-prefix">My</span>
+          <span class="gradient-accent" id="skills-title-accent">Skills</span>
+        </h2>
+        <p class="section-subtitle reveal" id="skills-subtitle">
+          Click any technology card below to inspect production applications, scale metrics, and methods used.
+        </p>
+
+        <div class="skills-grid" id="skills-grid" role="list">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. EXPERIENCE & EDUCATION (2-COLUMN CREDENTIAL CARDS) -->
+    <section id="experience" class="section-band bg-slate">
+      <div class="container">
+        <div class="credentials-grid">
+          <!-- Left Column: Professional Experience -->
+          <div class="credentials-col">
+            <h2 class="column-title reveal">
+              <span id="exp-title-prefix">Professional</span>
+              <span class="gradient-accent" id="exp-title-accent">Experience</span>
+            </h2>
+            <p class="column-hint reveal" id="exp-expand-hint">Click card to toggle details</p>
+            <div class="cred-list" id="experience-list">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Right Column: Education & Credentials -->
+          <div class="credentials-col">
+            <h2 class="column-title reveal">
+              <span id="edu-title-prefix">Education &amp;</span>
+              <span class="gradient-accent" id="edu-title-accent">Credentials</span>
+            </h2>
+            <p class="column-hint reveal" id="edu-expand-hint">Click card to toggle details</p>
+            <div class="cred-list" id="education-list">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. PROJECTS AND RESEARCH (SLIDING PILL FILTER + HOVER DRAWER CARDS) -->
+    <section id="projects" class="section-band bg-surface text-center">
+      <div class="container">
+        <h2 class="section-title reveal">
+          <span id="projects-title-prefix">Projects and</span>
+          <span class="gradient-accent" id="projects-title-accent">Research</span>
+        </h2>
+        <p class="section-subtitle reveal" id="projects-subtitle">
+          Selected production ML architectures, Generative AI systems, causal inference frameworks, and peer-reviewed mathematical research.
+        </p>
+
+        <!-- Segmented Pill Filter with Animated Sliding Indicator -->
+        <div class="filter-switch-wrap reveal">
+          <div class="filter-switch" id="project-filter" role="tablist" aria-label="Filter projects and research">
+            <span class="filter-slider" id="filter-slider" aria-hidden="true"></span>
+            <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true" id="filter-btn-all">
+              All
+            </button>
+            <button type="button" class="filter-btn" data-filter="project" role="tab" aria-selected="false" id="filter-btn-project">
+              Projects
+            </button>
+            <button type="button" class="filter-btn" data-filter="research" role="tab" aria-selected="false" id="filter-btn-research">
+              Research
+            </button>
+          </div>
+        </div>
+
+        <!-- 4-Column Project & Research Cards Grid -->
+        <div class="projects-grid" id="projects-grid">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="projects-more-wrap" id="projects-more-wrap" hidden>
+          <button type="button" id="projects-more-btn" class="btn btn-outline">Show More</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CONTACT ME SECTION -->
+    <section id="contact" class="section-band bg-soft">
+      <div class="container">
+        <div class="contact-grid">
+          <!-- Left: Contact Form -->
+          <div class="contact-form-col reveal">
+            <h2 class="section-title text-left">
+              <span id="contact-title-prefix">Contact</span>
+              <span class="gradient-accent" id="contact-title-accent">Me</span>
+            </h2>
+            <p class="contact-lead" id="contact-subtitle">
+              Interested in discussing Staff/Principal ML challenges, Generative AI systems, causal inference, or advisory collaborations? Send a message below.
+            </p>
+
+            <form id="contact-form" class="contact-form" novalidate>
+              <div class="form-field">
+                <label for="contact-name" class="sr-only">Name</label>
+                <input type="text" id="contact-name" name="name" required placeholder="Your Name" autocomplete="name" />
+              </div>
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="contact-email" class="sr-only">E-mail</label>
+                  <input type="email" id="contact-email" name="email" required placeholder="E-mail Address" autocomplete="email" />
+                </div>
+                <div class="form-field">
+                  <label for="contact-phone" class="sr-only">Phone</label>
+                  <input type="tel" id="contact-phone" name="phone" placeholder="Phone / WhatsApp (optional)" autocomplete="tel" />
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="contact-message" class="sr-only">Message</label>
+                <textarea id="contact-message" name="message" rows="5" required placeholder="Your Message"></textarea>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" id="contact-submit-btn">Send Message</button>
+                <p class="form-feedback" id="contact-feedback" role="status" aria-live="polite" hidden></p>
+              </div>
+            </form>
+          </div>
+
+          <!-- Right: Direct Contact Cards -->
+          <div class="contact-info-col reveal reveal-delay-1">
+            <div class="contact-card-stack">
+              <div class="direct-contact-card">
+                <div class="direct-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                </div>
+                <div class="direct-body">
+                  <span class="direct-label" id="contact-phone-label">Phone / WhatsApp</span>
+                  <a href="tel:+5511981542612" class="direct-value" id="contact-phone-value">+55 11 98154-2612</a>
+                </div>
+              </div>
+
+              <div class="direct-contact-card">
+                <div class="direct-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                </div>
+                <div class="direct-body">
+                  <span class="direct-label" id="contact-email-label">Direct E-mail</span>
+                  <div class="direct-email-row">
+                    <a href="mailto:gabrielbhl@gmail.com" class="direct-value" id="contact-email-value">gabrielbhl@gmail.com</a>
+                    <button type="button" id="copy-email-btn" class="copy-chip">Copy e-mail</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="direct-contact-card">
+                <div class="direct-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </div>
+                <div class="direct-body">
+                  <span class="direct-label" id="contact-location-label">Base Location</span>
+                  <span class="direct-value" id="contact-location-value">São Paulo, SP — Brazil</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. COMPACT DEEP NAVY FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="#home" class="brand-logo footer-brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 36 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1.25" y="1.25" width="33.5" height="25.5" rx="5" stroke="currentColor" stroke-width="2.2" />
+            <path d="M13 9.5L8.5 14L13 18.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M23 9.5L27.5 14L23 18.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M19.5 8.5L16.5 19.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-text"><span class="brand-light">GABRIEL</span><strong class="brand-bold">LISBOA</strong></span>
+      </a>
+
+      <p class="footer-copy">
+        &copy; <span id="footer-year">2026</span> Gabriel Bonuccelli Heringer Lisboa &middot;
+        <span id="footer-rights">All Rights Reserved.</span>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Fixed Scroll-to-Top Button -->
+  <button type="button" id="back-to-top" class="back-to-top" aria-label="Scroll back to top" title="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <!-- Interactive Skill Detail Modal (Matches Lucas Fazioni's Dark 2-Column Detail Table) -->
+  <div id="skill-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="skill-modal-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="modal-icon" id="skill-modal-icon" aria-hidden="true"></span>
+          <div>
+            <h3 class="modal-title" id="skill-modal-title">Python &amp; Production ML</h3>
+            <span class="modal-badge" id="skill-modal-badge">99%</span>
+          </div>
+        </div>
+        <button type="button" id="skill-modal-close" class="modal-close" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-table-wrap">
+          <table class="modal-table">
+            <thead>
+              <tr>
+                <th id="skill-col-left">Production Usability &amp; Applications</th>
+                <th id="skill-col-right">Frameworks, Methods &amp; Resources Used</th>
+              </tr>
+            </thead>
+            <tbody id="skill-modal-tbody">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

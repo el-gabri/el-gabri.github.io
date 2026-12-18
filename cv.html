@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gabriel Bonuccelli Heringer Lisboa — Curriculum Vitae</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --navy: #1e2d4f;
+      --accent: #2c4a87;
+      --ink: #181c25;
+      --muted: #4b5563;
+      --rule: #cbd5e1;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: #eef1f7;
+      line-height: 1.5;
+      font-size: 14px;
+    }
+    .cv-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #1e2942;
+      color: #fff;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
+    }
+    .cv-toolbar a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .cv-toolbar a:hover {
+      color: #fff;
+    }
+    .print-btn {
+      padding: 8px 18px;
+      border-radius: 7px;
+      border: none;
+      background: #4f6db8;
+      color: #fff;
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .print-btn:hover {
+      background: #6180cf;
+    }
+    .cv-sheet {
+      max-width: 850px;
+      margin: 28px auto 48px;
+      background: #fff;
+      padding: 48px 54px;
+      border-radius: 10px;
+      box-shadow: 0 12px 36px rgba(15, 23, 42, 0.08);
+    }
+    .cv-header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+    .cv-header h1 {
+      margin: 0 0 6px;
+      font-size: 26px;
+      font-weight: 700;
+      color: #111827;
+    }
+    .cv-role {
+      margin: 0 0 8px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .cv-links {
+      margin: 0;
+      font-size: 12.8px;
+      color: var(--muted);
+    }
+    .cv-links a {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+    .cv-section {
+      margin-top: 20px;
+    }
+    .cv-section h2 {
+      margin: 0 0 8px;
+      padding-bottom: 4px;
+      border-bottom: 1.5px solid #334155;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #111827;
+    }
+    .cv-entry {
+      margin-bottom: 14px;
+    }
+    .cv-entry-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .cv-entry-title {
+      font-weight: 700;
+      color: #111827;
+    }
+    .cv-entry-title span {
+      color: var(--accent);
+    }
+    .cv-entry-date {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    ul {
+      margin: 4px 0 0;
+      padding-left: 18px;
+    }
+    li {
+      margin-bottom: 4px;
+    }
+    p {
+      margin: 0 0 6px;
+    }
+    .skills-lines p {
+      margin-bottom: 4px;
+    }
+    @media print {
+      body {
+        background: #fff;
+        font-size: 11.5px;
+        line-height: 1.42;
+      }
+      .cv-toolbar {
+        display: none !important;
+      }
+      .cv-sheet {
+        margin: 0;
+        padding: 10px 14px;
+        box-shadow: none;
+        border-radius: 0;
+        max-width: 100%;
+      }
+    }
+    @media (max-width: 640px) {
+      .cv-sheet {
+        margin: 12px;
+        padding: 24px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="cv-toolbar">
+    <a href="index.html">&larr; Back to Portfolio</a>
+    <button type="button" class="print-btn" onclick="window.print()">Save / Print as PDF</button>
+  </div>
+
+  <main class="cv-sheet">
+    <header class="cv-header">
+      <h1>Gabriel Bonuccelli Heringer Lisboa</h1>
+      <p class="cv-role">Staff Data Scientist &amp; Machine Learning Engineer &middot; S&atilde;o Paulo, Brazil</p>
+      <p class="cv-links">
+        <a href="mailto:gabrielbhl@gmail.com">gabrielbhl@gmail.com</a> &middot;
+        +55 11 981542612 &middot;
+        <a href="https://www.linkedin.com/in/gabrielbhl" target="_blank" rel="noopener">linkedin.com/in/gabrielbhl</a> &middot;
+        <a href="https://github.com/el-gabri" target="_blank" rel="noopener">github.com/el-gabri</a> &middot;
+        <a href="https://orcid.org/0000-0002-7899-248X" target="_blank" rel="noopener">orcid.org/0000-0002-7899-248X</a>
+      </p>
+    </header>
+
+    <section class="cv-section">
+      <h2>Professional Summary</h2>
+      <p>
+        Data Scientist, Machine Learning Engineer, Forward Deployed Engineer with 8+ years of experience building production ML systems across fintech, e-commerce, and marketplaces. Expertise in fraud and credit-risk modeling, causal experimentation, forecasting, ranking, LLM fine-tuning and distillation, RAG, and AI agents. Proven track record delivering measurable commercial impact at scale while leading cross-functional initiatives and mentoring data science teams.
+      </p>
+    </section>
+
+    <section class="cv-section">
+      <h2>Honors &amp; Awards</h2>
+      <p>
+        &middot; World Physics Olympiad, Indonesia (2011) &middot; International Summer Science Institute, Weizmann Institute, Israel (2012) &middot; Millennium Youth Camp, Helsinki (2013) &middot; Heidelberg Laureate Forum &mdash; Selected Expositor (2020)
+      </p>
+    </section>
+
+    <section class="cv-section">
+      <h2>Professional Experience</h2>
+
+      <div class="cv-entry">
+        <div class="cv-entry-head">
+          <div class="cv-entry-title">iFood &mdash; <span>Staff Data Science Specialist &amp; Machine Learning Engineer</span></div>
+          <div class="cv-entry-date">Jul 2025 &ndash; Present &middot; S&atilde;o Paulo, Brazil</div>
+        </div>
+        <ul>
+          <li><strong>Reduced stockouts by 3.9 pp per order and 0.8 pp per item</strong> with STOUT, an XGBoost inventory-rupture prediction system trained on 10M+ SKU-level records, recovering ~3% of order GMV; proved causal impact via geographic Difference-in-Differences with placebo tests.</li>
+          <li><strong>Architected a reusable supply-side experimentation framework</strong> (Diff-in-Diff, SCM, Augmented SCM, SDID, sequential testing); built an AI agent to automate experiment design and analysis company-wide.</li>
+          <li><strong>Built an ML product substitution system across 2M+ SKUs</strong> delivering +2.2 pp recovered GMV, +18% acceptance, and coverage from 51% to 86% at sub-200ms latency, using LightGBM LambdaRank on 26M records, brand-loyalty calibration, and LLM-generated taxonomies.</li>
+          <li><strong>Led ML on the Catalog Attribute Engine, extracting structured attributes for 3.5M grocery items</strong> across 500 LLM-generated JSON schemas; labeled 50k items with Claude Opus 4.5 as teacher, an LLM jury, and a prompt-optimization agent (precision 71% to 96%) for US$2k vs. a US$25k quote.</li>
+          <li><strong>Distilled the teacher into Mistral NeMo 12B via QLoRA</strong> (92% micro-F1 on unseen subcategories), served with vLLM on Databricks: 3.45M items backfilled in 48h and weekly runs at 10x lower cost. A companion RAG pipeline consolidated 1M EANs into 900k SKUs, removing 100k duplicate products.</li>
+        </ul>
+      </div>
+
+      <div class="cv-entry">
+        <div class="cv-entry-head">
+          <div class="cv-entry-title">Mercado Libre &mdash; <span>Senior Data Scientist &amp; Machine Learning Engineer</span></div>
+          <div class="cv-entry-date">Aug 2023 &ndash; Jul 2025 &middot; S&atilde;o Paulo, Brazil</div>
+        </div>
+        <ul>
+          <li><strong>Improved credit-scoring ROC-AUC by 4 pp and expanded secure origination by 15%</strong> by building ML credit-risk models for new merchant and seller segments (SMB, Longtail), integrating Open Finance and cryptocurrency signals (20% predictive power).</li>
+          <li><strong>Lifted fraud precision@100 by 2.3 pp and shut down 50 fraudulent merchant accounts</strong> with an unsupervised Isolation Forest model flagging scammer behavior in point-of-sale terminal activity, in an ecosystem of 1.73 billion transactions per month (card + PIX).</li>
+          <li><strong>Co-built a dual-tier feature store</strong> (AWS S3 batch + Redis streaming) with p99 latency &lt; 200ms and point-in-time correctness, eliminating training/serving skew for 500 tps fraud models.</li>
+          <li><strong>Designed production drift dashboards</strong> in Tableau with automated PSI/CSI/Page-Hinkley alerts and shadow-model validation, tracking 100+ models; built reusable Python frameworks for deployment, CI/CD, and retraining.</li>
+        </ul>
+      </div>
+
+      <div class="cv-entry">
+        <div class="cv-entry-head">
+          <div class="cv-entry-title">EloGroup &mdash; <span>Forward Deployed Engineer</span></div>
+          <div class="cv-entry-date">Aug 2021 &ndash; Jul 2023 &middot; S&atilde;o Paulo, Brazil</div>
+        </div>
+        <ul>
+          <li><strong>Achieved 8% ROI uplift on a multi-million-Real media budget</strong> across 30 channels with a Bayesian Marketing Mix Model, informed by a Google research article, validated by a geo-holdout experiment.</li>
+          <li><strong>Cut fraud costs by ~R$1M across 1,000 stores</strong> of a major pharmacy chain with real-time chargeback-prediction models, also reducing unnecessary credit-bureau lookups by 20%.</li>
+          <li><strong>Led price-elasticity studies across 200k SKUs and 3,400 stores</strong>, validated with Diff-in-Diff and A/B tests.</li>
+          <li><strong>Identified ~R$20M in annual treasury savings</strong> through exchange-rate and commodity time-series modeling.</li>
+          <li><strong>Reduced demurrage costs by 10%</strong> with a LightGBM model flagging containers at risk of exceeding free-time allowances 7 days ahead across 450 annual shipments.</li>
+          <li><strong>Trained 30+ data scientists</strong> in workshops on advanced ML, NLP, and productization (Kedro, PyCaret).</li>
+        </ul>
+      </div>
+
+      <div class="cv-entry">
+        <div class="cv-entry-head">
+          <div class="cv-entry-title">Via Varejo SA &mdash; <span>Data Scientist</span></div>
+          <div class="cv-entry-date">Apr 2019 &ndash; Jul 2021 &middot; S&atilde;o Paulo, Brazil</div>
+        </div>
+        <ul>
+          <li><strong>Increased credit-scoring KS from 0.29 to 0.40 and generated ~US$1M in incremental annual revenue</strong> by refining ML credit policies for new customers (SAS); owned monitoring and retraining.</li>
+          <li><strong>Reduced customer churn by 4%</strong> with LTV predictive models that enabled targeted retention campaigns.</li>
+          <li><strong>Developed a market-basket recommendation engine</strong> from historical transactions, validated through an A/B test.</li>
+        </ul>
+      </div>
+
+      <p>
+        <strong>Earlier experience:</strong> Conducted equity research and forensic accounting at Kora Management LP and taught mathematics, physics, and chemistry to university-entrance and Olympiad students at Poliedro Educa&ccedil;&atilde;o.
+      </p>
+    </section>
+
+    <section class="cv-section">
+      <h2>Independent Project</h2>
+      <div class="cv-entry">
+        <div class="cv-entry-head">
+          <div class="cv-entry-title">Exit (<a href="https://giveexit.tech" target="_blank" rel="noopener">giveexit.tech</a>) &mdash; <span>Founder</span></div>
+          <div class="cv-entry-date">2026 &ndash; Present &middot; S&atilde;o Paulo, Brazil</div>
+        </div>
+        <ul>
+          <li><strong>Launched giveexit.tech</strong>, a consumer-rights legal assistant that drafts extrajudicial notices and suggests settlement values under the Brazilian Consumer Defense Code (CDC) from user-submitted evidence.</li>
+          <li><strong>Built the Python RAG pipeline</strong> that retrieves and cites the relevant CDC articles; working with collaborators on the Java/Spring Boot web app (JWT, PostgreSQL).</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="cv-section">
+      <h2>Education &amp; Publications</h2>
+      <p>
+        <strong>University of S&atilde;o Paulo (IME-USP)</strong> &mdash; M.Sc. &amp; B.Sc. in Mathematics &middot; 2014 &ndash; 2021. M.Sc. dissertation in ergodic theory of expanding maps (advisor: Prof. Edson de Faria); published in the <em>Journal of Integer Sequences</em> (Erd&#337;s number: 3).
+      </p>
+      <p>
+        <strong>Technical University of Munich</strong> &mdash; Exchange Program, Mathematics &amp; Computer Science &middot; 2015 &ndash; 2016.
+      </p>
+      <p>
+        <strong>Publication:</strong> <a href="https://arxiv.org/abs/2009.01114" target="_blank" rel="noopener">Lisboa, G. B. H., Colucci, L., &amp; Faria, E. de. (2020). On the Erd&#337;s-Sloane and shifted Sloane persistence problems. <em>Journal of Integer Sequences</em>, 23(10), Art. 20.10.7.</a>
+      </p>
+    </section>
+
+    <section class="cv-section skills-lines">
+      <h2>Technical Skills</h2>
+      <p><strong>Programming &amp; Data:</strong> Python, SQL, Apache Spark (PySpark), pandas, NumPy, scikit-learn, SAS Enterprise Miner.</p>
+      <p><strong>Machine Learning:</strong> XGBoost, LightGBM, learning to rank, Isolation Forest, time-series forecasting, NLP, PyTorch.</p>
+      <p><strong>Generative AI &amp; LLMs:</strong> QLoRA fine-tuning, distillation, vLLM, RAG, embeddings, LLM-as-a-judge, AI agents, LangChain.</p>
+      <p><strong>Experimentation &amp; Causal Inference:</strong> A/B and sequential testing, Diff-in-Diff, synthetic control, Bayesian modeling.</p>
+      <p><strong>Cloud &amp; MLOps:</strong> Databricks, AWS (S3, SageMaker, Lambda), Docker, Airflow, Redis, feature stores, CI/CD, Git, Kedro.</p>
+    </section>
+
+    <section class="cv-section">
+      <h2>Languages</h2>
+      <p>Portuguese (Native) &middot; English (Full Professional) &middot; Spanish (Intermediate) &middot; German (Basic)</p>
+    </section>
+  </main>
+</body>
+</html>
