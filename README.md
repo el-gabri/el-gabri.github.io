@@ -8,12 +8,14 @@ Zero-build, bilingual (`EN` / `PT-BR`) personal portfolio for **Gabriel Bonuccel
 - **Light & Dark Mode Toggle**: Reference cool-silver/navy theme by default + one-click dark slate theme persisted via `localStorage`.
 - **Interactive Skill Cards & 2-Column Modals**: Grayscale-to-color hover logos that open detailed production application & framework tables.
 - **Expandable Experience & Education Cards**: Clickable dark charcoal credential cards toggling quantified impact highlights.
-- **Filterable Projects & Research + Case Study Pages**: Animated sliding pill filter (`All | Projects | Research`), hover slide-up `"Note:"` drawers, and dedicated deep-dive pages via `project.html?id=<slug>`.
+- **Projects and research** — Each filterable card links to a bilingual case study at `project.html?id=<slug>`. Summaries stay visible on touch screens.
+- **Case study visuals** — Seven architecture diagrams, five charts of reported aggregate results and a gallery of public Exit screenshots. The screenshots retain the product's original Portuguese UI.
+- **Interactive research** — Try a regional difference-in-differences comparison, an advertising saturation curve or a digit persistence calculation. The two statistical demos use simulated data. No backend or build step is required.
 - **Printable Executive CV (`cv.html`)**: Print-ready 2-page CV view with one-click *Save / Print as PDF* (or swap in a static PDF).
 
 ## Quick Customizations
 
-All text, metrics, links, skills, roles, and case studies live in **[`js/data.js`](js/data.js)**:
+Edit the profile and case studies in **[`js/data.js`](js/data.js)**. Project IDs also connect the diagrams in [`js/architecture.js`](js/architecture.js) and demos in [`js/research.js`](js/research.js). The covers, optional `chart` and `screenshots` fields render through [`js/project-visuals.js`](js/project-visuals.js). Keep both languages and the cover values in sync when updating a result.
 
 1. **Add your headshot photo**:
    - Place your photo at `assets/images/profile.jpg`

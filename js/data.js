@@ -160,17 +160,17 @@ window.PORTFOLIO_DATA = {
         titlePrefix: "Projects and",
         titleAccent: "Research",
         subtitle:
-          "Selected production ML architectures, Generative AI systems, causal inference frameworks, and peer-reviewed mathematical research.",
+          "Explore production ML, field experiments and interactive research demos.",
         filters: {
           all: "All",
           project: "Projects",
           research: "Research"
         },
-        notePrefix: "Note:",
+        filterLabel: "Filter projects and research",
         tagProject: "Project",
         tagResearch: "Research",
-        viewCaseStudy: "Read Case Study",
-        viewExternal: "Open Live / Paper",
+        viewCaseStudy: "Read case study",
+        viewResearch: "Explore research",
         showMore: "Show More",
         showLess: "Show Less"
       },
@@ -205,7 +205,11 @@ window.PORTFOLIO_DATA = {
         architecture: "Methodology & Architecture",
         impact: "Measured Business & Scientific Impact",
         stack: "Technologies & Methods",
-        externalBtn: "Visit External Link / Publication"
+        demo: "Try the example",
+        visit: "Visit Exit",
+        paper: "Read the paper",
+        product: "A look inside Exit",
+        enlarge: "View full size"
       }
     },
 
@@ -320,17 +324,17 @@ window.PORTFOLIO_DATA = {
         titlePrefix: "Projetos e",
         titleAccent: "Pesquisa",
         subtitle:
-          "Arquiteturas selecionadas de ML em produção, sistemas de IA Generativa, frameworks de inferência causal e pesquisa matemática publicada.",
+          "Explore modelos em produção, experimentos de campo e pesquisas interativas.",
         filters: {
           all: "Todos",
           project: "Projetos",
           research: "Pesquisa"
         },
-        notePrefix: "Nota:",
+        filterLabel: "Filtrar projetos e pesquisas",
         tagProject: "Projeto",
         tagResearch: "Pesquisa",
-        viewCaseStudy: "Ver Estudo de Caso",
-        viewExternal: "Abrir Link / Artigo",
+        viewCaseStudy: "Ver estudo de caso",
+        viewResearch: "Explorar pesquisa",
         showMore: "Mostrar Mais",
         showLess: "Mostrar Menos"
       },
@@ -365,7 +369,11 @@ window.PORTFOLIO_DATA = {
         architecture: "Metodologia & Arquitetura",
         impact: "Impacto Comercial & Científico Mensurado",
         stack: "Tecnologias & Métodos",
-        externalBtn: "Acessar Link Externo / Publicação"
+        demo: "Testar o exemplo",
+        visit: "Acessar o Exit",
+        paper: "Ler o artigo",
+        product: "Por dentro do Exit",
+        enlarge: "Ampliar imagem"
       }
     }
   },
@@ -1010,12 +1018,24 @@ window.PORTFOLIO_DATA = {
       id: "llm-catalog-distillation",
       category: "project",
       date: { en: "2025", pt: "2025" },
-      domainTag: "LLM / QLoRA",
+      domainTag: { en: "LLM / QLoRA", pt: "LLM / QLoRA" },
       artworkTheme: "distillation",
+      chart: {
+        title: { en: "Labeling precision", pt: "Precisão da rotulagem" },
+        unit: "%", max: 100,
+        rows: [
+          { en: "Initial labels", pt: "Rótulos iniciais", value: 71 },
+          { en: "After prompt tuning", pt: "Após o ajuste dos prompts", value: 96 }
+        ],
+        caption: {
+          en: "The team spent US$2,000 to label 50,000 items. An outside vendor had quoted US$25,000 for the same volume.",
+          pt: "A equipe gastou US$ 2 mil para rotular 50 mil itens. Um fornecedor externo havia orçado US$ 25 mil para o mesmo volume."
+        }
+      },
       externalUrl: "",
       en: {
-        title: "Catalog Attribute Engine: Teacher–Student LLM Distillation at 3.5M-SKU Scale",
-        note: "Distilled Claude Opus 4.5 into Mistral NeMo 12B via QLoRA (92% micro-F1) served on vLLM/Databricks — 10x lower cost + RAG deduplicating 100k SKUs.",
+        title: "LLM inference at a tenth of the cost",
+        note: "A smaller model extracts attributes for 3.5 million grocery items at iFood.",
         subtitle: "iFood · Generative AI, Structured Extraction & Entity Resolution",
         overview:
           "Led the Machine Learning architecture of a large-scale grocery catalog enrichment engine extracting structured attributes across 3.5 million items and 500 dynamically generated JSON schemas, paired with a companion RAG deduplication pipeline.",
@@ -1035,8 +1055,8 @@ window.PORTFOLIO_DATA = {
         stack: ["Claude Opus 4.5", "Mistral NeMo 12B", "QLoRA / PEFT", "vLLM", "Databricks", "LLM-as-a-Judge", "RAG / Embeddings", "Python"]
       },
       pt: {
-        title: "Catalog Attribute Engine: Destilação Teacher–Student de LLMs para 3,5M SKUs",
-        note: "Destilação do Claude Opus 4.5 para Mistral NeMo 12B via QLoRA (92% micro-F1) com vLLM no Databricks — custo 10x menor + RAG removendo 100k duplicatas.",
+        title: "Inferência com LLM por um décimo do custo",
+        note: "Um modelo menor extrai atributos de 3,5 milhões de produtos de mercado no iFood.",
         subtitle: "iFood · IA Generativa, Extração Estruturada & Resolução de Entidades",
         overview:
           "Liderança da arquitetura de Machine Learning do motor de enriquecimento de catálogo de mercado, extraindo atributos estruturados para 3,5 milhões de itens em 500 schemas JSON, aliado a um pipeline RAG de deduplicação de produtos.",
@@ -1060,12 +1080,24 @@ window.PORTFOLIO_DATA = {
       id: "stout-stockout-prediction",
       category: "project",
       date: { en: "2025", pt: "2025" },
-      domainTag: "XGBoost / Causal",
+      domainTag: { en: "Stockouts", pt: "Estoque" },
       artworkTheme: "forecasting",
+      chart: {
+        title: { en: "Drop in stockout rates", pt: "Queda nas taxas de ruptura" },
+        unit: "pp", max: 4,
+        rows: [
+          { en: "Per order", pt: "Por pedido", value: 3.9 },
+          { en: "Per item", pt: "Por item", value: 0.8 }
+        ],
+        caption: {
+          en: "The regional rollout recovered about 3% of order GMV in the treated regions. The bars show aggregate reductions in percentage points, estimated using difference-in-differences.",
+          pt: "A intervenção recuperou cerca de 3% do GMV dos pedidos nas regiões tratadas. As barras mostram as quedas agregadas em pontos percentuais, estimadas por diferenças em diferenças."
+        }
+      },
       externalUrl: "",
       en: {
-        title: "STOUT: Real-Time Inventory-Rupture Prediction & Causal Geo-Validation",
-        note: "Trained XGBoost on 10M+ SKU records to cut order stockouts by 3.9 pp and recover ~3% of order GMV, validated via geographic Diff-in-Diff.",
+        title: "Order stockouts fell by 3.9 percentage points",
+        note: "STOUT predicts which groceries are out of stock. Test regions recovered about 3% of order value.",
         subtitle: "iFood · Marketplace Supply Reliability & Causal Econometrics",
         overview:
           "Designed and deployed STOUT, a large-scale inventory-rupture prediction engine flagging out-of-stock grocery items prior to checkout failure across millions of marketplace SKUs.",
@@ -1084,8 +1116,8 @@ window.PORTFOLIO_DATA = {
         stack: ["XGBoost", "PySpark", "Difference-in-Differences", "Placebo Tests", "Databricks", "Python"]
       },
       pt: {
-        title: "STOUT: Predição de Ruptura de Estoque & Validação Causal Geográfica",
-        note: "Modelo XGBoost em 10M+ registros reduzindo ruptura por pedido em 3,9 pp e recuperando ~3% de GMV, provado via Diff-in-Diff geográfico.",
+        title: "Rupturas por pedido caíram 3,9 pontos percentuais",
+        note: "O STOUT prevê a falta de itens no mercado. As regiões de teste recuperaram cerca de 3% do valor dos pedidos.",
         subtitle: "iFood · Confiabilidade de Oferta & Econometria Causal",
         overview:
           "Desenvolvimento e deploy do STOUT, sistema preditivo de ruptura de estoque em larga escala capaz de antecipar indisponibilidade de itens de supermercado antes da frustração do pedido.",
@@ -1108,12 +1140,24 @@ window.PORTFOLIO_DATA = {
       id: "lambdarank-substitution",
       category: "project",
       date: { en: "2025", pt: "2025" },
-      domainTag: "LambdaRank",
+      domainTag: { en: "Ranking", pt: "Ranking" },
       artworkTheme: "ranking",
+      chart: {
+        title: { en: "Items with a suggested substitute", pt: "Itens com sugestão de substituto" },
+        unit: "%", max: 100,
+        rows: [
+          { en: "Previous rules", pt: "Regras anteriores", value: 51 },
+          { en: "Ranking model", pt: "Modelo de ranking", value: 86 }
+        ],
+        caption: {
+          en: "Coverage grew by 35 percentage points. The ranking system suggested alternatives in under 200 ms.",
+          pt: "A cobertura aumentou 35 pontos percentuais. O sistema de ranking sugeriu alternativas em menos de 200 ms."
+        }
+      },
       externalUrl: "",
       en: {
-        title: "Sub-200ms ML Product Substitution Engine Across 2M+ SKUs",
-        note: "LightGBM LambdaRank trained on 26M records + LLM taxonomies — lifting coverage from 51% to 86%, acceptance +18%, and +2.2 pp recovered GMV.",
+        title: "Substitution coverage rose from 51% to 86%",
+        note: "Acceptance of suggested replacements rose 18% across a catalog of over 2 million products.",
         subtitle: "iFood · Learning-to-Rank, Low-Latency Serving & LLM Taxonomies",
         overview:
           "Built an end-to-end Learning-to-Rank product substitution recommender serving real-time replacement candidates within 200ms whenever an ordered grocery item is unavailable.",
@@ -1132,8 +1176,8 @@ window.PORTFOLIO_DATA = {
         stack: ["LightGBM LambdaRank", "Learning to Rank", "LLM Taxonomies", "Probability Calibration", "PySpark", "Low-Latency Serving"]
       },
       pt: {
-        title: "Motor de Substituição de Produtos Sub-200ms em 2M+ SKUs",
-        note: "LightGBM LambdaRank em 26M registros + taxonomias via LLM — cobertura de 51% para 86%, +18% de aceitação e +2,2 pp de GMV recuperado.",
+        title: "Cobertura de substitutos passou de 51% para 86%",
+        note: "A aceitação das sugestões cresceu 18% em um catálogo com mais de 2 milhões de produtos.",
         subtitle: "iFood · Learning-to-Rank, Baixa Latência & Taxonomias com LLMs",
         overview:
           "Construção ponta a ponta do motor de recomendação de substitutos baseado em Learning-to-Rank, sugerindo alternativas equivalentes em menos de 200ms quando um item entra em ruptura.",
@@ -1156,12 +1200,24 @@ window.PORTFOLIO_DATA = {
       id: "giveexit-legal-rag",
       category: "project",
       date: { en: "2026", pt: "2026" },
-      domainTag: "LegalTech RAG",
+      domainTag: { en: "Legal AI", pt: "IA jurídica" },
       artworkTheme: "rag",
       externalUrl: "https://giveexit.tech",
+      screenshots: [
+        {
+          file: "assets/images/exit-home.jpg", width: 1265, height: 720,
+          en: "Exit’s homepage shows example cases in review, sent and still in draft. The interface is in Portuguese.",
+          pt: "A página inicial do Exit mostra exemplos de casos em análise, enviados e em rascunho."
+        },
+        {
+          file: "assets/images/exit-workflow.jpg", width: 1136, height: 543,
+          en: "The three steps are to describe the dispute, attach evidence and follow the case with AI assistance.",
+          pt: "As três etapas são descrever o conflito, anexar as provas e acompanhar o caso com apoio da IA."
+        }
+      ],
       en: {
-        title: "Exit (giveexit.tech): Consumer-Rights AI Legal Assistant & Statutory RAG",
-        note: "Founded giveexit.tech — Python RAG pipeline retrieving & citing Brazilian Consumer Defense Code (CDC) articles to draft notices and settlement ranges.",
+        title: "Exit helps consumers draft legal notices",
+        note: "Consumers can draft a formal notice with citations from Brazil’s consumer protection code.",
         subtitle: "Independent Venture · Founder & AI Architect",
         overview:
           "Founded and launched giveexit.tech, an accessible consumer-rights legal assistant that transforms user-submitted dispute evidence into formal extrajudicial notices and grounded settlement estimates under Brazilian law.",
@@ -1180,8 +1236,8 @@ window.PORTFOLIO_DATA = {
         stack: ["Python", "RAG", "Vector Embeddings", "LLMs", "Java / Spring Boot", "PostgreSQL", "JWT"]
       },
       pt: {
-        title: "Exit (giveexit.tech): Assistente Jurídico RAG de Direito do Consumidor",
-        note: "Fundador do giveexit.tech — pipeline RAG em Python que recupera e cita artigos do CDC para redigir notificações extrajudiciais e faixas de acordo.",
+        title: "Exit ajuda consumidores a redigir notificações",
+        note: "O consumidor pode redigir uma notificação extrajudicial com citações do Código de Defesa do Consumidor.",
         subtitle: "Projeto Independente · Fundador & Arquiteto de IA",
         overview:
           "Criação e lançamento do giveexit.tech, assistente inteligente de direito do consumidor que converte evidências submetidas pelo usuário em notificações extrajudiciais fundamentadas e estimativas de acordo sob o Código de Defesa do Consumidor (CDC).",
@@ -1204,12 +1260,12 @@ window.PORTFOLIO_DATA = {
       id: "causal-experimentation-agent",
       category: "research",
       date: { en: "2025", pt: "2025" },
-      domainTag: "Causal AI Agent",
+      domainTag: { en: "Causal inference", pt: "Inferência causal" },
       artworkTheme: "causal",
       externalUrl: "",
       en: {
-        title: "Supply-Side Causal Experimentation Framework & Autonomous Experiment Agent",
-        note: "Unified Diff-in-Diff, SCM, Augmented SCM, SDID & sequential testing library paired with an AI agent automating experiment design company-wide.",
+        title: "Experiment design in minutes instead of days",
+        note: "Change the control region’s trend to see how it affects the estimate of a rollout’s impact.",
         subtitle: "iFood · Applied Causal Inference, Econometrics & Agentic Workflows",
         overview:
           "Architected a standardized Python causal inference library and companion AI agent enabling product and data teams company-wide to design, power-check, and analyze complex supply-side and geographic experiments.",
@@ -1228,8 +1284,8 @@ window.PORTFOLIO_DATA = {
         stack: ["Diff-in-Diff", "Synthetic Control (SCM / ASCM)", "SDID", "Sequential Testing", "AI Agents", "Python", "Econometrics"]
       },
       pt: {
-        title: "Framework de Experimentação Causal Supply-Side & Agente de IA Autônomo",
-        note: "Biblioteca unificada de Diff-in-Diff, SCM, ASCM, SDID e testes sequenciais aliada a um agente de IA que automatiza desenho e análise de experimentos.",
+        title: "Experimentos planejados em minutos em vez de dias",
+        note: "Altere a tendência da região de controle e veja como muda a estimativa do efeito da intervenção.",
         subtitle: "iFood · Inferência Causal Aplicada, Econometria & Agentes de IA",
         overview:
           "Arquitetura de uma plataforma padronizada de inferência causal em Python acompanhada de um agente de IA que automatiza o desenho amostral, cálculo de poder e análise estatística de experimentos supply-side em toda a empresa.",
@@ -1252,12 +1308,24 @@ window.PORTFOLIO_DATA = {
       id: "fintech-feature-store-fraud",
       category: "project",
       date: { en: "2024", pt: "2024" },
-      domainTag: "MLOps / Fraud",
+      domainTag: { en: "Fraud", pt: "Antifraude" },
       artworkTheme: "fintech",
+      chart: {
+        title: { en: "Gains in model performance", pt: "Ganhos de desempenho dos modelos" },
+        unit: "pp", max: 4,
+        rows: [
+          { en: "Fraud · precision@100", pt: "Fraude · precisão@100", value: 2.3 },
+          { en: "Credit · ROC-AUC", pt: "Crédito · ROC-AUC", value: 4 }
+        ],
+        caption: {
+          en: "Each bar measures the gain over that model’s own baseline in percentage points. The fraud model helped identify 50 fraudulent merchant accounts.",
+          pt: "Cada barra mede o ganho em pontos percentuais sobre a referência do próprio modelo. O modelo antifraude ajudou a identificar 50 contas de lojistas envolvidos em fraudes."
+        }
+      },
       externalUrl: "",
       en: {
-        title: "Dual-Tier Real-Time Feature Store & POS Fraud Detection at 1.73B Txns/Month",
-        note: "AWS S3 + Redis feature store (<200ms p99 at 500 TPS) + Isolation Forest lifting fraud precision@100 by 2.3 pp across card & PIX payments.",
+        title: "Fraud signals in under 200 ms at p99",
+        note: "Two data stores keep training and live predictions consistent at 500 transactions per second.",
         subtitle: "Mercado Libre · Fintech Risk, Streaming MLOps & Credit Scoring",
         overview:
           "Co-engineered a low-latency dual-tier feature store and deployed unsupervised merchant fraud models and Open Finance credit-risk models across one of Latin America's largest payment ecosystems.",
@@ -1276,8 +1344,8 @@ window.PORTFOLIO_DATA = {
         stack: ["AWS S3", "Redis", "Feature Store", "Isolation Forest", "Gradient Boosting", "Open Finance", "Tableau PSI/CSI", "Python"]
       },
       pt: {
-        title: "Feature Store Dual-Tier em Tempo Real & Antifraude POS em 1,73 Bi Transações/Mês",
-        note: "Feature store AWS S3 + Redis (p99 <200ms a 500 TPS) + Isolation Forest elevando precision@100 em 2,3 pp em pagamentos cartão e PIX.",
+        title: "Dados para antifraude em menos de 200 ms no p99",
+        note: "Duas bases mantêm a consistência entre treino e produção a 500 transações por segundo.",
         subtitle: "Mercado Livre · Risco Fintech, MLOps de Baixa Latência & Crédito",
         overview:
           "Co-construção de feature store dual-tier de baixa latência e modelagem não supervisionada de fraude em maquininhas POS e crédito Open Finance em um ecossistema de 1,73 bilhão de transações mensais.",
@@ -1300,12 +1368,24 @@ window.PORTFOLIO_DATA = {
       id: "bayesian-mmm-geo-holdout",
       category: "research",
       date: { en: "2023", pt: "2023" },
-      domainTag: "Bayesian MMM",
+      domainTag: { en: "Marketing", pt: "Marketing" },
       artworkTheme: "bayesian",
+      chart: {
+        title: { en: "Marketing ROI index", pt: "Índice de ROI de mídia" },
+        unit: "", max: 120,
+        rows: [
+          { en: "Reference", pt: "Referência", value: 100 },
+          { en: "New allocation", pt: "Nova alocação", value: 108 }
+        ],
+        caption: {
+          en: "A geographic holdout test measured an 8% increase in ROI. The index sets the reference ROI to 100 to show the relative change without revealing the client’s financial figures.",
+          pt: "Um teste com regiões de controle mediu alta de 8% no ROI. O índice fixa o ROI de referência em 100 para mostrar a variação relativa sem divulgar valores financeiros do cliente."
+        }
+      },
       externalUrl: "",
       en: {
-        title: "Bayesian Marketing Mix Modeling (MMM) Validated by Geo-Holdout Experiments",
-        note: "Hierarchical Bayesian media attribution across 30 channels delivering a verified +8% ROI uplift on a multi-million-Real budget.",
+        title: "Raising marketing ROI by 8% across 30 channels",
+        note: "A regional test measured the return on ad spend. Explore diminishing returns with simulated data.",
         subtitle: "EloGroup · Bayesian Econometrics & Experimental Validation",
         overview:
           "Developed a Bayesian Marketing Mix Model grounded in Google causal MMM research to optimize budget allocation across 30 online and offline advertising channels, empirically validated via a live geographic holdout test.",
@@ -1324,8 +1404,8 @@ window.PORTFOLIO_DATA = {
         stack: ["Bayesian Modeling", "Marketing Mix Modeling", "Geo-Holdout Experiment", "Time-Series", "Python"]
       },
       pt: {
-        title: "Marketing Mix Modeling (MMM) Bayesiano Validado por Experimento Geo-Holdout",
-        note: "Atribuição Bayesiana de mídia em 30 canais gerando +8% de ganho real de ROI em orçamento multimilionário validado em campo.",
+        title: "Ganho de 8% no ROI de mídia em 30 canais",
+        note: "Um teste regional mediu o retorno da verba de mídia. Explore os retornos decrescentes com dados simulados.",
         subtitle: "EloGroup · Econometria Bayesiana & Validação Experimental",
         overview:
           "Desenvolvimento de modelo Bayesiano de Marketing Mix baseado na literatura causal do Google para otimizar alocação multimilionária em 30 canais de mídia, validado empiricamente por experimento geo-holdout.",
@@ -1348,15 +1428,15 @@ window.PORTFOLIO_DATA = {
       id: "erdos-sloane-persistence",
       category: "research",
       date: { en: "Dec 2020", pt: "Dez 2020" },
-      domainTag: "Number Theory",
+      domainTag: { en: "Number theory", pt: "Teoria dos números" },
       artworkTheme: "math",
       externalUrl: "https://arxiv.org/abs/2009.01114",
       en: {
-        title: "On the Erdős–Sloane and Shifted Sloane Persistence Problems",
-        note: "Peer-reviewed publication in Journal of Integer Sequences, Vol. 23 (2020), Art. 20.10.7 — connecting digit persistence to ergodic equidistribution.",
+        title: "What happens when you keep multiplying digits?",
+        note: "Try three rules and see when a number settles into a fixed point or a cycle.",
         subtitle: "Journal of Integer Sequences · G. B. H. Lisboa, L. Colucci & E. de Faria (IME-USP)",
         overview:
-          "Peer-reviewed mathematical research paper published in the Journal of Integer Sequences (Vol. 23, Issue 10, Article 20.10.7, 2020) investigating two celebrated variants of Sloane's multiplicative digit-persistence problem.",
+          "In “On the Erdős–Sloane and Shifted Sloane Persistence Problems” (Journal of Integer Sequences, 2020), we studied how ignoring zeros or shifting each digit before multiplication changes the number of steps needed to reach a cycle.",
         challenge:
           "Neil Sloane's 1973 persistence conjecture asks whether repeated multiplication of base-10 digits has uniformly bounded persistence (conjectured <= 11). Both Paul Erdős's nonzero-digit variant and Wagstaff's shifted-digit variant pose deep open questions in analytic and dynamical number theory.",
         architecture: [
@@ -1372,11 +1452,11 @@ window.PORTFOLIO_DATA = {
         stack: ["Number Theory", "Ergodic Theory", "Dynamical Systems", "Digit Equidistribution", "IME-USP", "arXiv:2009.01114"]
       },
       pt: {
-        title: "On the Erdős–Sloane and Shifted Sloane Persistence Problems",
-        note: "Artigo publicado com revisão por pares no Journal of Integer Sequences, Vol. 23 (2020), Art. 20.10.7 — persistência multiplicativa e teoria ergódica.",
+        title: "O que acontece ao multiplicar dígitos repetidamente?",
+        note: "Teste três regras e veja quando um número chega a um ponto fixo ou entra em um ciclo.",
         subtitle: "Journal of Integer Sequences · G. B. H. Lisboa, L. Colucci & E. de Faria (IME-USP)",
         overview:
-          "Artigo científico publicado no periódico Journal of Integer Sequences (Vol. 23, Artigo 20.10.7, 2020) investigando duas variantes fundamentais do problema clássico de persistência multiplicativa de dígitos de Neil Sloane.",
+          "No artigo “On the Erdős–Sloane and Shifted Sloane Persistence Problems” (Journal of Integer Sequences, 2020), estudamos como ignorar zeros ou somar uma constante a cada dígito antes da multiplicação altera o número de passos até chegar a um ciclo.",
         challenge:
           "A conjectura de Sloane (1973) pergunta se o número de passos multiplicando os dígitos de um inteiro até atingir um único dígito é uniformemente limitado. As variantes de Paul Erdős (ignorando dígitos zero) e de Wagstaff (dígitos deslocados por t) constituem problemas profundos na fronteira entre teoria dos números e sistemas dinâmicos.",
         architecture: [

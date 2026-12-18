@@ -1381,7 +1381,7 @@ html[data-theme="dark"] .pillar-icon {
 }
 
 /* ==========================================================================
-   Projects & Research (Segmented Pill Filter + 4-Col Hover-Drawer Cards)
+   Projects & Research
    ========================================================================== */
 .filter-switch-wrap {
   display: flex;
@@ -1448,52 +1448,77 @@ html[data-theme="dark"] .pillar-icon {
   transition: transform var(--transition-smooth), box-shadow var(--transition-smooth), border-color var(--transition-fast);
 }
 
-.project-card:hover {
+.project-card:hover,
+.project-card:focus-within {
   transform: translateY(-6px);
   box-shadow: var(--card-shadow-hover);
   border-color: var(--border-strong);
 }
 
+.project-link {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.project-link:focus-visible {
+  outline: 3px solid var(--accent-blue);
+  outline-offset: -3px;
+  border-radius: inherit;
+}
+
 .project-thumb {
-  position: relative;
-  aspect-ratio: 16 / 10.5;
   overflow: hidden;
   background: var(--primary-deeper);
 }
 
-.project-thumb svg {
+.project-cover {
+  aspect-ratio: 336 / 210;
+  background:
+    linear-gradient(#ffffff09 1px, transparent 1px) center / 12.5% 20%,
+    linear-gradient(90deg, #ffffff09 1px, transparent 1px) center / 12.5% 20%,
+    linear-gradient(125deg, #17243b, var(--cover-end));
+  color: var(--cover-accent);
+  font: 600 1rem var(--font-mono);
+}
+
+.cover-distillation { --cover-end: #382d86; --cover-accent: #a7f3d0; }
+.cover-forecasting { --cover-end: #1e416c; --cover-accent: #72d5ff; }
+.cover-ranking { --cover-end: #11505e; --cover-accent: #5eead4; }
+.cover-rag { --cover-end: #065f46; --cover-accent: #6ee7b7; }
+.cover-causal { --cover-end: #482b69; --cover-accent: #f9a8d4; }
+.cover-fintech { --cover-end: #30486a; --cover-accent: #fcd464; }
+.cover-bayesian { --cover-end: #2049a9; --cover-accent: #fcd477; }
+.cover-math { --cover-end: #312d59; --cover-accent: #c4b5fd; }
+
+.project-cover svg {
   width: 100%;
-  height: 100%;
-  transition: transform 0.5s ease;
+  transition: transform var(--transition-smooth);
 }
 
-.project-card:hover .project-thumb svg {
-  transform: scale(1.05);
+.project-card:hover .project-cover svg {
+  transform: scale(1.025);
 }
 
-/* Reference Slide-Up Bottom Drawer ("Note: ...") */
-.project-note-drawer {
-  position: absolute;
-  inset: auto 0 0 0;
-  max-height: 100%;
-  padding: 12px 14px;
-  background: rgba(30, 38, 58, 0.94);
-  backdrop-filter: blur(6px);
-  color: #f1f5f9;
-  font-size: 0.8rem;
-  line-height: 1.48;
-  transform: translateY(101%);
-  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+.project-note {
+  margin: 0 0 6px;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  line-height: 1.55;
 }
 
-.project-card:hover .project-note-drawer,
-.project-card:focus-within .project-note-drawer {
-  transform: translateY(0);
+.project-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 10px;
+  color: var(--tag-research-text);
+  border-top: 1px solid var(--border-subtle);
+  font: 600 0.82rem var(--font-mono);
 }
 
-.project-note-drawer strong {
-  color: #93c5fd;
-  font-family: var(--font-mono);
+.project-action span {
+  font-size: 1.15rem;
 }
 
 .project-body {
@@ -1505,6 +1530,8 @@ html[data-theme="dark"] .pillar-icon {
 }
 
 .project-title-link {
+  margin: 0;
+  text-wrap: pretty;
   font-family: var(--font-mono);
   font-size: 0.96rem;
   font-weight: 600;
@@ -1517,7 +1544,7 @@ html[data-theme="dark"] .project-title-link {
   color: #9fbaff;
 }
 
-.project-title-link:hover {
+.project-link:hover .project-title-link {
   text-decoration: underline;
 }
 
@@ -1532,7 +1559,7 @@ html[data-theme="dark"] .project-title-link {
 }
 
 .project-date {
-  color: var(--text-subtle);
+  color: var(--text-muted);
   margin-right: 2px;
 }
 
@@ -1834,6 +1861,37 @@ html[data-theme="dark"] .case-back-link {
   align-items: center;
 }
 
+.case-header-grid > * {
+  min-width: 0;
+}
+
+.case-header-grid .project-date {
+  color: var(--hero-text);
+}
+
+.case-header-grid .tag-pill {
+  background: var(--header-bg-top);
+}
+
+.case-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.case-actions .btn[hidden] {
+  display: none;
+}
+
+.case-actions .btn {
+  letter-spacing: 0;
+  padding: 0 18px;
+}
+
+#case-demo {
+  scroll-margin-top: 16px;
+}
+
 .case-subtitle {
   margin: 10px 0 8px;
   font-family: var(--font-mono);
@@ -1855,6 +1913,7 @@ html[data-theme="dark"] .case-subtitle {
 }
 
 .case-cover-card {
+  width: min(100%, 460px);
   border-radius: 18px;
   overflow: hidden;
   border: 2px solid var(--portrait-border);
@@ -1913,10 +1972,93 @@ html[data-theme="dark"] .case-block h2 {
   gap: 9px;
 }
 
+.case-chart {
+  margin: 22px 0 0;
+  padding: 20px;
+  border-radius: var(--radius-md);
+  background: var(--bg-soft);
+}
+
+.case-chart h3 {
+  margin: 0 0 16px;
+  font: 600 1rem/1.5 var(--font-mono);
+}
+
+.chart-row {
+  display: grid;
+  grid-template-columns: 28% 1fr 6.5em;
+  gap: 12px;
+  align-items: center;
+  margin: 12px 0;
+  font-size: 0.92rem;
+}
+
+.chart-row strong {
+  font-family: var(--font-mono);
+  text-align: right;
+}
+
+.chart-track,
+.chart-track span {
+  display: block;
+  height: 14px;
+  border-radius: var(--radius-sm);
+  background: var(--border-subtle);
+}
+
+.chart-track span {
+  background: var(--primary);
+}
+
+.chart-row + .chart-row .chart-track span {
+  background: var(--accent-blue);
+}
+
+.case-block figcaption {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-top: 16px;
+}
+
+.case-screens {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr));
+  gap: 24px;
+}
+
+.case-screens figure {
+  margin: 0;
+}
+
+.case-screens a {
+  display: block;
+  font: 600 0.82rem var(--font-mono);
+  color: var(--tag-research-text);
+}
+
+.case-screens a:hover span {
+  text-decoration: underline;
+}
+
+.case-screens img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #f3ede2;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  margin-bottom: 12px;
+}
+
 /* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
 @media (max-width: 1100px) {
+  .nav-list {
+    gap: 14px;
+  }
+
   .projects-grid {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -2050,11 +2192,61 @@ html[data-theme="dark"] .case-block h2 {
     gap: 14px;
   }
 
-  /* Touch devices: show concise project note drawer visible or easily accessible */
-  .project-note-drawer {
-    position: static;
-    transform: none;
-    background: var(--primary-deeper);
+  .case-block {
+    padding: 20px 16px;
+    overflow-wrap: anywhere;
+  }
+
+  .case-chart {
+    padding: 14px;
+  }
+
+  .chart-row {
+    grid-template-columns: 1fr auto;
+    gap: 6px;
+  }
+
+  .chart-track {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+
+  .filter-btn {
+    font-size: 0.74rem;
+    letter-spacing: 0.02em;
+  }
+
+  /* Keep the floating control in the margin beside project summaries. */
+  body:has(.nav-link[href="#projects"].active) .back-to-top {
+    right: 4px;
+    width: 34px;
+    height: 34px;
+  }
+}
+
+/* Leave room for both the language switch and the project navigation on small screens. */
+@media (max-width: 430px) {
+  .nav-container {
+    padding: 0 12px;
+    gap: 8px;
+  }
+
+  .nav-container .brand-logo,
+  .nav-controls {
+    gap: 6px;
+  }
+
+  .nav-container .brand-text {
+    font-size: 0.82rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .nav-container .brand-icon {
+    display: none;
+  }
+  .nav-container .lang-switch {
+    width: 68px;
   }
 }
 

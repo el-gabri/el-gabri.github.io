@@ -312,7 +312,7 @@
       </div>
     </section>
 
-    <!-- 7. PROJECTS AND RESEARCH (SLIDING PILL FILTER + HOVER DRAWER CARDS) -->
+    <!-- 7. PROJECTS AND RESEARCH -->
     <section id="projects" class="section-band bg-surface text-center">
       <div class="container">
         <h2 class="section-title reveal">
@@ -320,20 +320,20 @@
           <span class="gradient-accent" id="projects-title-accent">Research</span>
         </h2>
         <p class="section-subtitle reveal" id="projects-subtitle">
-          Selected production ML architectures, Generative AI systems, causal inference frameworks, and peer-reviewed mathematical research.
+          Explore production ML, field experiments and interactive research demos.
         </p>
 
         <!-- Segmented Pill Filter with Animated Sliding Indicator -->
         <div class="filter-switch-wrap reveal">
-          <div class="filter-switch" id="project-filter" role="tablist" aria-label="Filter projects and research">
+          <div class="filter-switch" id="project-filter" role="group" aria-label="Filter projects and research">
             <span class="filter-slider" id="filter-slider" aria-hidden="true"></span>
-            <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true" id="filter-btn-all">
+            <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true" id="filter-btn-all">
               All
             </button>
-            <button type="button" class="filter-btn" data-filter="project" role="tab" aria-selected="false" id="filter-btn-project">
+            <button type="button" class="filter-btn" data-filter="project" aria-pressed="false" id="filter-btn-project">
               Projects
             </button>
-            <button type="button" class="filter-btn" data-filter="research" role="tab" aria-selected="false" id="filter-btn-research">
+            <button type="button" class="filter-btn" data-filter="research" aria-pressed="false" id="filter-btn-research">
               Research
             </button>
           </div>
@@ -501,6 +501,7 @@
   </div>
 
   <script src="js/data.js"></script>
+  <script src="js/project-visuals.js"></script>
   <script src="js/particles.js"></script>
   <script src="js/main.js"></script>
 </body>

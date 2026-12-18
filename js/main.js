@@ -5,7 +5,7 @@
  *  - Light / Dark theme toggle with particle redraw
  *  - Grayscale-to-color SVG tech logos & interactive 2-column Skill Modals
  *  - Expandable Experience & Education credential cards
- *  - Segmented sliding pill filter (All | Projects | Research) & hover drawers
+ *  - Segmented sliding pill filter and bilingual project cards
  *  - Scroll-triggered count-up counters & reveal animations
  *  - Contact form (Formspree or pre-filled mailto + clipboard backup)
  */
@@ -36,7 +36,7 @@
   }
 
   /* ========================================================================
-     Vector Icons & Custom Project Cover Illustrations
+     Vector Icons
      ======================================================================== */
   var SOCIAL_ICONS = {
     linkedin:
@@ -88,95 +88,6 @@
     tableau:
       '<svg viewBox="0 0 64 64" fill="none"><g stroke-width="3.6" stroke-linecap="round"><path d="M32 8v12M26 14h12" stroke="#E97627"/><path d="M32 44v12M26 50h12" stroke="#E97627"/><path d="M14 26v12M8 32h12" stroke="#4E79A7"/><path d="M50 26v12M44 32h12" stroke="#59A14F"/><path d="M32 23v18M23 32h18" stroke="#E15759" stroke-width="4.4"/><path d="M19 16v8M15 20h8" stroke="#76B7B2" stroke-width="2.8"/><path d="M45 16v8M41 20h8" stroke="#F28E2B" stroke-width="2.8"/><path d="M19 40v8M15 44h8" stroke="#EDC948" stroke-width="2.8"/><path d="M45 40v8M41 44h8" stroke="#B07AA1" stroke-width="2.8"/></g></svg>'
   };
-
-  function getProjectArtwork(theme) {
-    var palettes = {
-      distillation: { bg1: "#1a2340", bg2: "#312e81", accent: "#a78bfa", accent2: "#34d399", label: "Opus -> NeMo 12B" },
-      forecasting: { bg1: "#17253b", bg2: "#1e3a5f", accent: "#38bdf8", accent2: "#fbbf24", label: "STOUT · 10M+ SKUs" },
-      ranking: { bg1: "#1b2838", bg2: "#0f4c5c", accent: "#2dd4bf", accent2: "#60a5fa", label: "LambdaRank <200ms" },
-      rag: { bg1: "#14292b", bg2: "#065f46", accent: "#6ee7b7", accent2: "#93c5fd", label: "giveexit.tech · RAG" },
-      causal: { bg1: "#231f3a", bg2: "#3b2d63", accent: "#f472b6", accent2: "#60a5fa", label: "SCM · SDID · Agent" },
-      fintech: { bg1: "#1b2434", bg2: "#2a3b59", accent: "#facc15", accent2: "#38bdf8", label: "1.73B Txns/Mo · p99" },
-      bayesian: { bg1: "#1f273d", bg2: "#1d4ed8", accent: "#93c5fd", accent2: "#f59e0b", label: "Bayesian MMM +8%" },
-      math: { bg1: "#181c2e", bg2: "#28334f", accent: "#c4b5fd", accent2: "#fbbf24", label: "JIS 20.10.7 · Erdős 3" }
-    };
-    var p = palettes[theme] || palettes.distillation;
-
-    var motif = "";
-    if (theme === "distillation") {
-      motif =
-        '<circle cx="92" cy="95" r="28" fill="none" stroke="' + p.accent + '" stroke-width="2.5"/>' +
-        '<circle cx="92" cy="95" r="12" fill="' + p.accent + '" opacity="0.35"/>' +
-        '<path d="M124 95h68" stroke="#fff" stroke-width="2.2" stroke-dasharray="5 4"/>' +
-        '<polygon points="192,89 204,95 192,101" fill="' + p.accent2 + '"/>' +
-        '<rect x="212" y="71" width="56" height="48" rx="10" fill="none" stroke="' + p.accent2 + '" stroke-width="2.5"/>' +
-        '<text x="240" y="99" text-anchor="middle" fill="#fff" font-family="monospace" font-size="12" font-weight="700">12B</text>';
-    } else if (theme === "forecasting") {
-      motif =
-        '<polyline points="44,132 95,112 142,120 185,78 232,86 286,54" fill="none" stroke="' + p.accent + '" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>' +
-        '<line x1="185" y1="38" x2="185" y2="148" stroke="' + p.accent2 + '" stroke-width="2" stroke-dasharray="4 4"/>' +
-        '<circle cx="185" cy="78" r="5" fill="' + p.accent2 + '"/>' +
-        '<circle cx="286" cy="54" r="5" fill="' + p.accent + '"/>';
-    } else if (theme === "ranking") {
-      motif =
-        '<rect x="56" y="52" width="210" height="22" rx="6" fill="' + p.accent + '" opacity="0.88"/>' +
-        '<rect x="56" y="84" width="165" height="22" rx="6" fill="' + p.accent2 + '" opacity="0.65"/>' +
-        '<rect x="56" y="116" width="120" height="22" rx="6" fill="#94a3b8" opacity="0.45"/>';
-    } else if (theme === "rag") {
-      motif =
-        '<rect x="56" y="54" width="74" height="86" rx="8" fill="none" stroke="' + p.accent + '" stroke-width="2.5"/>' +
-        '<line x1="70" y1="74" x2="116" y2="74" stroke="' + p.accent + '" stroke-width="2.5"/>' +
-        '<line x1="70" y1="92" x2="116" y2="92" stroke="#cbd5e1" stroke-width="2"/>' +
-        '<line x1="70" y1="110" x2="102" y2="110" stroke="#cbd5e1" stroke-width="2"/>' +
-        '<path d="M140 96h52" stroke="' + p.accent2 + '" stroke-width="2.5"/>' +
-        '<rect x="200" y="64" width="76" height="64" rx="12" fill="' + p.accent + '" opacity="0.22" stroke="' + p.accent + '" stroke-width="2.2"/>' +
-        '<text x="238" y="101" text-anchor="middle" fill="#fff" font-family="monospace" font-size="13" font-weight="700">CDC §</text>';
-    } else if (theme === "causal") {
-      motif =
-        '<path d="M48,134 C110,128 150,108 176,98 C212,84 248,60 288,52" fill="none" stroke="' + p.accent2 + '" stroke-width="3.4"/>' +
-        '<path d="M48,134 C110,128 150,108 176,98 C212,96 248,102 288,98" fill="none" stroke="' + p.accent + '" stroke-width="2.6" stroke-dasharray="6 4"/>' +
-        '<line x1="176" y1="44" x2="176" y2="148" stroke="#fff" stroke-opacity="0.5" stroke-dasharray="3 3"/>';
-    } else if (theme === "fintech") {
-      motif =
-        '<rect x="52" y="66" width="84" height="58" rx="10" fill="none" stroke="' + p.accent2 + '" stroke-width="2.5"/>' +
-        '<text x="94" y="100" text-anchor="middle" fill="#fff" font-family="monospace" font-size="12">S3 + Redis</text>' +
-        '<path d="M144 95h46" stroke="' + p.accent + '" stroke-width="2.6"/>' +
-        '<circle cx="234" cy="95" r="32" fill="none" stroke="' + p.accent + '" stroke-width="2.6"/>' +
-        '<circle cx="246" cy="82" r="5" fill="#ef4444"/>';
-    } else if (theme === "bayesian") {
-      motif =
-        '<path d="M46,136 Q112,134 148,74 Q168,42 188,74 Q224,134 290,136" fill="' + p.accent + '" fill-opacity="0.22" stroke="' + p.accent + '" stroke-width="3"/>' +
-        '<path d="M66,136 Q138,134 176,84 Q196,58 216,84 Q252,134 296,136" fill="none" stroke="' + p.accent2 + '" stroke-width="2.5" stroke-dasharray="5 4"/>';
-    } else {
-      motif =
-        '<text x="168" y="96" text-anchor="middle" fill="' + p.accent + '" font-family="monospace" font-size="22" font-weight="700">∏ dᵢ(n) + t</text>' +
-        '<text x="168" y="124" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="11">arXiv:2009.01114 [math.NT]</text>';
-    }
-
-    return (
-      '<svg viewBox="0 0 336 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">' +
-      "<defs>" +
-      '<linearGradient id="bg_' + theme + '" x1="0" y1="0" x2="336" y2="210" gradientUnits="userSpaceOnUse">' +
-      '<stop stop-color="' + p.bg1 + '"/><stop offset="1" stop-color="' + p.bg2 + '"/>' +
-      "</linearGradient>" +
-      "</defs>" +
-      '<rect width="336" height="210" fill="url(#bg_' + theme + ')"/>' +
-      '<g opacity="0.12" stroke="#ffffff" stroke-width="1">' +
-      '<line x1="0" y1="42" x2="336" y2="42"/><line x1="0" y1="84" x2="336" y2="84"/>' +
-      '<line x1="0" y1="126" x2="336" y2="126"/><line x1="0" y1="168" x2="336" y2="168"/>' +
-      '<line x1="67" y1="0" x2="67" y2="210"/><line x1="134" y1="0" x2="134" y2="210"/>' +
-      '<line x1="201" y1="0" x2="201" y2="210"/><line x1="268" y1="0" x2="268" y2="210"/>' +
-      "</g>" +
-      motif +
-      '<rect x="16" y="16" width="144" height="24" rx="12" fill="rgba(15,23,42,0.58)"/>' +
-      '<text x="88" y="32" text-anchor="middle" fill="#e2e8f0" font-family="monospace" font-size="10.5" font-weight="600">' +
-      p.label +
-      "</text>" +
-      "</svg>"
-    );
-  }
-
-  window.getProjectArtwork = getProjectArtwork;
 
   /* ========================================================================
      DOM Helpers
@@ -549,6 +460,7 @@
 
     var grid = document.getElementById("projects-grid");
     if (!grid) return;
+    document.getElementById("project-filter").setAttribute("aria-label", t.projectsSection.filterLabel);
 
     var filtered = DATA.projects.filter(function (item) {
       if (state.activeFilter === "all") return true;
@@ -565,45 +477,24 @@
         var tagLabel = isResearch ? t.projectsSection.tagResearch : t.projectsSection.tagProject;
         var detailHref = "project.html?id=" + encodeURIComponent(proj.id);
 
-        return (
-          '<article class="project-card" data-category="' +
-          escapeHtml(proj.category) +
-          '">' +
-          '<a href="' +
-          escapeHtml(detailHref) +
-          '" class="project-thumb" aria-label="' +
-          escapeHtml(copy.title) +
-          '">' +
-          getProjectArtwork(proj.artworkTheme) +
-          '<div class="project-note-drawer">' +
-          "<strong>" +
-          escapeHtml(t.projectsSection.notePrefix) +
-          "</strong> " +
-          escapeHtml(copy.note) +
-          "</div>" +
-          "</a>" +
-          '<div class="project-body">' +
-          '<a href="' +
-          escapeHtml(detailHref) +
-          '" class="project-title-link">' +
-          escapeHtml(copy.title) +
-          "</a>" +
-          '<div class="project-meta-row">' +
-          '<span class="project-date">' +
-          escapeHtml(proj.date[state.lang]) +
-          "</span>" +
-          '<span class="tag-pill ' +
-          tagClass +
-          '">' +
-          escapeHtml(tagLabel) +
-          "</span>" +
-          '<span class="tag-pill tag-domain">' +
-          escapeHtml(proj.domainTag) +
-          "</span>" +
-          "</div>" +
-          "</div>" +
-          "</article>"
-        );
+        var titleId = "title-" + escapeHtml(proj.id);
+        return `<article class="project-card" id="project-${escapeHtml(proj.id)}" data-category="${escapeHtml(proj.category)}">
+          <a href="${detailHref}" class="project-link" aria-labelledby="${titleId}">
+            <div class="project-thumb">${window.getProjectArtwork(proj, state.lang)}</div>
+            <div class="project-body">
+              <h3 class="project-title-link" id="${titleId}">${escapeHtml(copy.title)}</h3>
+              <p class="project-note">${escapeHtml(copy.note)}</p>
+              <div class="project-meta-row">
+                <span class="project-date">${escapeHtml(proj.date[state.lang])}</span>
+                <span class="tag-pill ${tagClass}">${escapeHtml(tagLabel)}</span>
+                <span class="tag-pill tag-domain">${escapeHtml(proj.domainTag[state.lang])}</span>
+              </div>
+              <span class="project-action">${isResearch ? t.projectsSection.viewResearch : t.projectsSection.viewCaseStudy}
+                <span aria-hidden="true">→</span>
+              </span>
+            </div>
+          </a>
+        </article>`;
       })
       .join("");
 
@@ -636,7 +527,7 @@
     buttons.forEach(function (btn) {
       var isMatch = btn.getAttribute("data-filter") === filterValue;
       btn.classList.toggle("active", isMatch);
-      btn.setAttribute("aria-selected", isMatch ? "true" : "false");
+      btn.setAttribute("aria-pressed", isMatch ? "true" : "false");
     });
 
     renderProjects(DATA.ui[state.lang]);
@@ -657,7 +548,14 @@
     var langBtn = document.getElementById("lang-switch");
     if (langBtn) {
       langBtn.setAttribute("data-lang", lang);
+      langBtn.setAttribute("aria-label", lang === "pt" ? "Mudar para inglês" : "Switch to Portuguese");
     }
+    var themeBtn = document.getElementById("theme-toggle");
+    themeBtn.setAttribute("aria-label", lang === "pt" ? "Alternar tema claro ou escuro" : "Toggle dark or light theme");
+    themeBtn.title = themeBtn.getAttribute("aria-label");
+    document.getElementById("main-nav").setAttribute("aria-label", lang === "pt" ? "Navegação principal" : "Main navigation");
+    document.getElementById("mobile-menu-btn").setAttribute("aria-label", lang === "pt" ? "Menu de navegação" : "Navigation menu");
+    document.querySelector(".site-header .brand-logo").setAttribute("aria-label", lang === "pt" ? "Gabriel Lisboa · Início" : "Gabriel Lisboa · Home");
 
     // Navigation links
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
@@ -769,10 +667,20 @@
     var langSwitch = document.getElementById("lang-switch");
     if (langSwitch) {
       langSwitch.addEventListener("click", function () {
+        // Keep the same project in view when translated sections above it change height.
+        var anchor = window.scrollY > 0 && Array.from(document.querySelectorAll(".project-card, .case-block")).find(function (element) {
+          var rect = element.getBoundingClientRect();
+          return rect.bottom > header.offsetHeight && rect.top < window.innerHeight;
+        });
+        var top = anchor && anchor.getBoundingClientRect().top;
         var next = state.lang === "en" ? "pt" : "en";
         applyLanguage(next);
         if (typeof window.onPortfolioLanguageChange === "function") {
           window.onPortfolioLanguageChange(next);
+        }
+        if (anchor) {
+          var translated = anchor.id ? document.getElementById(anchor.id) : anchor;
+          window.scrollBy({ top: translated.getBoundingClientRect().top - top, behavior: "instant" });
         }
       });
     }
